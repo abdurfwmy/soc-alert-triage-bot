@@ -1,0 +1,8 @@
+entity,kind,criticality,notes
+DC01,host,critical,Active Directory domain controller
+WS01,host,medium,Standard domain workstation
+labadmin,account,critical,Domain administrator account
+svc_sql,account,high,SQL service account with SPN (Kerberoastable)
+n.silva,account,low,Standard domain user
+j.perera,account,low,Standard domain user
+administrator,account,critical,Built-in administrator account
