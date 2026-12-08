@@ -6,3 +6,6 @@ svc_sql,account,high,SQL service account with SPN (Kerberoastable)
 n.silva,account,low,Standard domain user
 j.perera,account,low,Standard domain user
 administrator,account,critical,Built-in administrator account
+WS02,host,medium,Standard domain workstation
+FS01,host,high,File server
+svc_backup,account,high,Backup service account

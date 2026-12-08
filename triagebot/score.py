@@ -10,6 +10,11 @@ from .models import Alert, Enrichment, Triage
 
 _CRIT_WEIGHT = {"critical": 25, "high": 15, "medium": 7, "low": 2}
 
+# Threat-intel hits are not all equal: a mass internet scanner is background noise, while a
+# Tor exit or a known brute-forcer is a real signal. Unlisted categories get the full weight.
+_TI_WEIGHT = {"scanning": 10}
+TI_NOISE_CATEGORIES = {"scanning"}
+
 # Weight by the most severe ATT&CK tactic seen on the alert.
 _TACTIC_WEIGHT = {
     "Credential Access": 15,
@@ -47,8 +52,9 @@ def score_alert(alert: Alert, enr: Enrichment) -> Triage:
 
     # 4. Threat-intel hit on the source IP.
     if enr.ti_match:
-        score += 30
-        reasons.append(f"Threat-intel hit ({enr.ti_category}) (+30)")
+        w = _TI_WEIGHT.get((enr.ti_category or "").lower(), 30)
+        score += w
+        reasons.append(f"Threat-intel hit ({enr.ti_category}) (+{w})")
 
     # 5. External source is riskier than an internal one.
     if enr.src_scope == "external":

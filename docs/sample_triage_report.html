@@ -11,18 +11,23 @@
  .desc{font-size:14px;font-weight:600;margin:2px 0}
  .meta{color:#8b98a5;font-size:12px;margin-bottom:4px}
  .enr{font-size:12.5px;color:#c9d1d9;margin-bottom:6px}
+ .brief{margin-top:8px;padding:8px 10px;background:#0f1419;border:1px solid #27313c;border-radius:6px;font-size:12.5px}
+ .brief p{margin:4px 0;color:#c9d1d9} .brief .src{color:#5f6b7a;font-size:11px}
+ .brief .nx{color:#8b98a5;font-size:11px;margin-top:4px;text-transform:uppercase} .brief ul{margin:2px 0 0;padding-left:18px}
+ .status{font-size:11px;border-radius:4px;padding:1px 7px} .status.pend{background:#3a2e00;color:#e0b400} .status.ok{background:#12301a;color:#59c26e}
  .reasons{margin:0;padding-left:18px} .reasons li{font-size:12px;color:#aab4bf;margin-bottom:1px}
 </style></head><body>
  <h1>SOC Alert Triage Report</h1>
- <div class="sub">15 alerts processed &middot; sorted by risk score</div>
- <div class="summary">P1: 9 &nbsp; P2: 3 &nbsp; P3: 2 &nbsp; P4: 1 &nbsp;&nbsp;||&nbsp;&nbsp; ESCALATE: 9 &nbsp; INVESTIGATE: 3 &nbsp; MONITOR: 2 &nbsp; AUTO_CLOSE: 1</div>
+ <div class="sub">36 alerts processed &middot; sorted by risk score</div>
+ <div class="summary">P1: 12 &nbsp; P2: 10 &nbsp; P3: 7 &nbsp; P4: 7 &nbsp;&nbsp;||&nbsp;&nbsp; ESCALATE: 13 &nbsp; INVESTIGATE: 9 &nbsp; MONITOR: 7 &nbsp; AUTO_CLOSE: 7</div>
  
         <div class="card">
           <div class="head">
             <span class="prio" style="background:#b00020">P1</span>
             <span class="dec" style="color:#b00020">ESCALATE</span>
             <span class="score">score 135</span>
-            <span class="corr">C0007 &times;1</span>
+            
+            <span class="corr">C0008 &times;1</span>
           </div>
           <div class="desc">Brute-force: repeated failed logons against a single account</div>
           <div class="meta">DC01 &middot; rule 100102 (lvl 10)
@@ -30,12 +35,14 @@
              &middot; ATT&amp;CK T1110.001, Password Guessing</div>
           <div class="enr">scope: external &nbsp;|&nbsp; geo: Germany &nbsp;|&nbsp; org: Tor exit relay &nbsp;|&nbsp; <b style='color:#b00020'>TI: tor-exit-node</b> &nbsp;|&nbsp; asset: critical &nbsp;|&nbsp; account: critical</div>
           <ul class="reasons"><li>Rule level 10 (+30)</li><li>Critical asset DC01 (+25)</li><li>Critical account administrator (+25)</li><li>Threat-intel hit (tor-exit-node) (+30)</li><li>External source IP (+10)</li><li>ATT&amp;CK tactic Credential Access (+15)</li><li>Source on threat-intel list — escalate to Tier 2</li></ul>
+          <div class='brief'><b>Analyst brief</b> <span class='src'>(template)</span><p>Brute-force: repeated failed logons against a single account on DC01, from 185.220.101.47 (external), involving user administrator.</p><p>Repeated failures against one account suggest password guessing against that user. Matters because the source is on a threat-intel list (tor-exit-node), it touches a critical-criticality asset, the account is critical-criticality, the source is outside the network.</p><div class='nx'>Next steps</div><ul><li>Check for a later successful logon for the same account</li><li>Confirm with the user or owner whether they were locked out</li><li>Review the source IP reputation and geolocation</li><li>Force a password reset if the account is privileged</li></ul></div>
         </div>
         <div class="card">
           <div class="head">
             <span class="prio" style="background:#b00020">P1</span>
             <span class="dec" style="color:#b00020">ESCALATE</span>
             <span class="score">score 106</span>
+            
             <span class="corr">C0004 &times;1</span>
           </div>
           <div class="desc">New account added to Domain Admins group</div>
@@ -44,13 +51,15 @@
              &middot; ATT&amp;CK T1136.001, T1098, Create Account, Account Manipulation</div>
           <div class="enr">asset: critical &nbsp;|&nbsp; account: critical</div>
           <ul class="reasons"><li>Rule level 12 (+36)</li><li>Critical asset DC01 (+25)</li><li>Critical account labadmin (+25)</li><li>ATT&amp;CK tactic Privilege Escalation (+20)</li><li>P1 priority — escalate to Tier 2</li></ul>
+          <div class='brief'><b>Analyst brief</b> <span class='src'>(template)</span><p>New account added to Domain Admins group on DC01, with no source IP, involving user labadmin.</p><p>A new member of Domain Admins gives full control of the domain. Matters because it touches a critical-criticality asset, the account is critical-criticality.</p><div class='nx'>Next steps</div><ul><li>Confirm who made the change and whether a change ticket exists</li><li>Disable the new account until verified</li><li>Review activity by the account that made the change</li><li>Check other privileged groups for similar changes</li></ul></div>
         </div>
         <div class="card">
           <div class="head">
             <span class="prio" style="background:#b00020">P1</span>
             <span class="dec" style="color:#b00020">ESCALATE</span>
             <span class="score">score 98</span>
-            <span class="corr">C0005 &times;1</span>
+            
+            <span class="corr">C0006 &times;1</span>
           </div>
           <div class="desc">Scheduled task created for persistence</div>
           <div class="meta">DC01 &middot; rule 100130 (lvl 10)
@@ -58,12 +67,30 @@
              &middot; ATT&amp;CK T1053.005, Scheduled Task</div>
           <div class="enr">asset: critical &nbsp;|&nbsp; account: critical</div>
           <ul class="reasons"><li>Rule level 10 (+30)</li><li>Critical asset DC01 (+25)</li><li>Critical account labadmin (+25)</li><li>ATT&amp;CK tactic Persistence (+18)</li><li>P1 priority — escalate to Tier 2</li></ul>
+          <div class='brief'><b>Analyst brief</b> <span class='src'>(template)</span><p>Scheduled task created for persistence on DC01, with no source IP, involving user labadmin.</p><p>A scheduled task can keep an attacker&#x27;s access after a reboot. Matters because it touches a critical-criticality asset, the account is critical-criticality.</p><div class='nx'>Next steps</div><ul><li>Review the task action, trigger and who created it</li><li>Compare against approved change tickets</li><li>Check the file the task runs and hash it</li><li>Remove the task and investigate the host if unauthorised</li></ul></div>
+        </div>
+        <div class="card">
+          <div class="head">
+            <span class="prio" style="background:#b00020">P1</span>
+            <span class="dec" style="color:#b00020">ESCALATE</span>
+            <span class="score">score 96</span>
+            
+            <span class="corr">C0005 &times;1</span>
+          </div>
+          <div class="desc">New account added to Domain Admins group</div>
+          <div class="meta">DC01 &middot; rule 100140 (lvl 12)
+             &middot; src None &middot; user svc_backup
+             &middot; ATT&amp;CK T1136.001, T1098, Create Account, Account Manipulation</div>
+          <div class="enr">asset: critical &nbsp;|&nbsp; account: high</div>
+          <ul class="reasons"><li>Rule level 12 (+36)</li><li>Critical asset DC01 (+25)</li><li>High account svc_backup (+15)</li><li>ATT&amp;CK tactic Privilege Escalation (+20)</li><li>P1 priority — escalate to Tier 2</li></ul>
+          <div class='brief'><b>Analyst brief</b> <span class='src'>(template)</span><p>New account added to Domain Admins group on DC01, with no source IP, involving user svc_backup.</p><p>A new member of Domain Admins gives full control of the domain. Matters because it touches a critical-criticality asset, the account is high-criticality.</p><div class='nx'>Next steps</div><ul><li>Confirm who made the change and whether a change ticket exists</li><li>Disable the new account until verified</li><li>Review activity by the account that made the change</li><li>Check other privileged groups for similar changes</li></ul></div>
         </div>
         <div class="card">
           <div class="head">
             <span class="prio" style="background:#b00020">P1</span>
             <span class="dec" style="color:#b00020">ESCALATE</span>
             <span class="score">score 95</span>
+            
             <span class="corr">C0001 &times;4</span>
           </div>
           <div class="desc">Possible password spraying: single source failing many accounts</div>
@@ -72,12 +99,14 @@
              &middot; ATT&amp;CK T1110.003, Password Spraying</div>
           <div class="enr">scope: internal &nbsp;|&nbsp; geo: Internal (RFC1918) &nbsp;|&nbsp; asset: critical &nbsp;|&nbsp; account: critical</div>
           <ul class="reasons"><li>Rule level 10 (+30)</li><li>Critical asset DC01 (+25)</li><li>Critical account administrator (+25)</li><li>ATT&amp;CK tactic Credential Access (+15)</li><li>P1 priority — escalate to Tier 2</li></ul>
+          <div class='brief'><b>Analyst brief</b> <span class='src'>(template)</span><p>Possible password spraying: single source failing many accounts on DC01, from 10.10.10.132 (internal), involving user administrator. Part of a burst of 4 related alerts.</p><p>Password spraying means one source is trying a few common passwords against many accounts. Matters because it touches a critical-criticality asset, the account is critical-criticality.</p><div class='nx'>Next steps</div><ul><li>Identify the source host and who owns it</li><li>Check whether any attempt succeeded (event 4624) after the failures</li><li>Reset passwords for any account that was successfully accessed</li><li>Block or isolate the source if it is not authorised</li></ul></div>
         </div>
         <div class="card">
           <div class="head">
             <span class="prio" style="background:#b00020">P1</span>
             <span class="dec" style="color:#b00020">ESCALATE</span>
             <span class="score">score 95</span>
+            
             <span class="corr">C0002 &times;1</span>
           </div>
           <div class="desc">Brute-force: repeated failed logons against a single account</div>
@@ -86,12 +115,14 @@
              &middot; ATT&amp;CK T1110.001, Password Guessing</div>
           <div class="enr">scope: internal &nbsp;|&nbsp; geo: Internal (RFC1918) &nbsp;|&nbsp; asset: critical &nbsp;|&nbsp; account: critical</div>
           <ul class="reasons"><li>Rule level 10 (+30)</li><li>Critical asset DC01 (+25)</li><li>Critical account administrator (+25)</li><li>ATT&amp;CK tactic Credential Access (+15)</li><li>P1 priority — escalate to Tier 2</li></ul>
+          <div class='brief'><b>Analyst brief</b> <span class='src'>(template)</span><p>Brute-force: repeated failed logons against a single account on DC01, from 10.10.10.132 (internal), involving user administrator.</p><p>Repeated failures against one account suggest password guessing against that user. Matters because it touches a critical-criticality asset, the account is critical-criticality.</p><div class='nx'>Next steps</div><ul><li>Check for a later successful logon for the same account</li><li>Confirm with the user or owner whether they were locked out</li><li>Review the source IP reputation and geolocation</li><li>Force a password reset if the account is privileged</li></ul></div>
         </div>
         <div class="card">
           <div class="head">
             <span class="prio" style="background:#b00020">P1</span>
             <span class="dec" style="color:#b00020">ESCALATE</span>
             <span class="score">score 91</span>
+            
             <span class="corr">C0003 &times;1</span>
           </div>
           <div class="desc">Kerberoasting: TGS-REQ with RC4 for a service account</div>
@@ -100,13 +131,47 @@
              &middot; ATT&amp;CK T1558.003, Kerberoasting</div>
           <div class="enr">scope: internal &nbsp;|&nbsp; geo: Internal (RFC1918) &nbsp;|&nbsp; asset: critical &nbsp;|&nbsp; account: high</div>
           <ul class="reasons"><li>Rule level 12 (+36)</li><li>Critical asset DC01 (+25)</li><li>High account svc_sql (+15)</li><li>ATT&amp;CK tactic Credential Access (+15)</li><li>P1 priority — escalate to Tier 2</li></ul>
+          <div class='brief'><b>Analyst brief</b> <span class='src'>(template)</span><p>Kerberoasting: TGS-REQ with RC4 for a service account on DC01, from 10.10.10.132 (internal), involving user svc_sql.</p><p>Kerberoasting requests service tickets so the account password can be cracked offline. Matters because it touches a critical-criticality asset, the account is high-criticality.</p><div class='nx'>Next steps</div><ul><li>Find which host requested the ticket and under which user</li><li>Check for other TGS requests from the same host</li><li>Rotate the service account password and move it to a managed service account</li><li>Confirm the service account uses AES, not RC4</li></ul></div>
+        </div>
+        <div class="card">
+          <div class="head">
+            <span class="prio" style="background:#b00020">P1</span>
+            <span class="dec" style="color:#b00020">ESCALATE</span>
+            <span class="score">score 91</span>
+            
+            <span class="corr">C0031 &times;1</span>
+          </div>
+          <div class="desc">Kerberoasting: TGS-REQ with RC4 for a service account</div>
+          <div class="meta">DC01 &middot; rule 100110 (lvl 12)
+             &middot; src 10.10.10.30 &middot; user svc_sql
+             &middot; ATT&amp;CK T1558.003, Kerberoasting</div>
+          <div class="enr">scope: internal &nbsp;|&nbsp; geo: Internal (RFC1918) &nbsp;|&nbsp; asset: critical &nbsp;|&nbsp; account: high</div>
+          <ul class="reasons"><li>Rule level 12 (+36)</li><li>Critical asset DC01 (+25)</li><li>High account svc_sql (+15)</li><li>ATT&amp;CK tactic Credential Access (+15)</li><li>P1 priority — escalate to Tier 2</li></ul>
+          <div class='brief'><b>Analyst brief</b> <span class='src'>(template)</span><p>Kerberoasting: TGS-REQ with RC4 for a service account on DC01, from 10.10.10.30 (internal), involving user svc_sql.</p><p>Kerberoasting requests service tickets so the account password can be cracked offline. Matters because it touches a critical-criticality asset, the account is high-criticality.</p><div class='nx'>Next steps</div><ul><li>Find which host requested the ticket and under which user</li><li>Check for other TGS requests from the same host</li><li>Rotate the service account password and move it to a managed service account</li><li>Confirm the service account uses AES, not RC4</li></ul></div>
+        </div>
+        <div class="card">
+          <div class="head">
+            <span class="prio" style="background:#b00020">P1</span>
+            <span class="dec" style="color:#b00020">ESCALATE</span>
+            <span class="score">score 89</span>
+            
+            <span class="corr">C0033 &times;1</span>
+          </div>
+          <div class="desc">Multiple failed RDP logons from external host</div>
+          <div class="meta">DC01 &middot; rule 100150 (lvl 8)
+             &middot; src 10.10.10.5 &middot; user labadmin
+             &middot; ATT&amp;CK T1110, Brute Force</div>
+          <div class="enr">scope: internal &nbsp;|&nbsp; geo: Internal (RFC1918) &nbsp;|&nbsp; asset: critical &nbsp;|&nbsp; account: critical</div>
+          <ul class="reasons"><li>Rule level 8 (+24)</li><li>Critical asset DC01 (+25)</li><li>Critical account labadmin (+25)</li><li>ATT&amp;CK tactic Credential Access (+15)</li><li>P1 priority — escalate to Tier 2</li></ul>
+          <div class='brief'><b>Analyst brief</b> <span class='src'>(template)</span><p>Multiple failed RDP logons from external host on DC01, from 10.10.10.5 (internal), involving user labadmin.</p><p>Failed RDP logons from outside the network usually mean internet-exposed RDP is being guessed. Matters because it touches a critical-criticality asset, the account is critical-criticality.</p><div class='nx'>Next steps</div><ul><li>Confirm whether RDP is meant to be reachable from outside</li><li>Check for any successful logon from the same source</li><li>Block the source at the firewall</li><li>Move RDP behind a VPN</li></ul></div>
         </div>
         <div class="card">
           <div class="head">
             <span class="prio" style="background:#b00020">P1</span>
             <span class="dec" style="color:#b00020">ESCALATE</span>
             <span class="score">score 88</span>
-            <span class="corr">C0008 &times;1</span>
+            
+            <span class="corr">C0009 &times;1</span>
           </div>
           <div class="desc">Multiple failed RDP logons from external host</div>
           <div class="meta">WS01 &middot; rule 100150 (lvl 8)
@@ -114,26 +179,14 @@
              &middot; ATT&amp;CK T1110, Brute Force</div>
           <div class="enr">scope: external &nbsp;|&nbsp; geo: Netherlands &nbsp;|&nbsp; org: LeaseWeb hosting &nbsp;|&nbsp; <b style='color:#b00020'>TI: ssh-bruteforce</b> &nbsp;|&nbsp; asset: medium &nbsp;|&nbsp; account: low</div>
           <ul class="reasons"><li>Rule level 8 (+24)</li><li>Medium asset WS01 (+7)</li><li>Low account j.perera (+2)</li><li>Threat-intel hit (ssh-bruteforce) (+30)</li><li>External source IP (+10)</li><li>ATT&amp;CK tactic Credential Access (+15)</li><li>Source on threat-intel list — escalate to Tier 2</li></ul>
-        </div>
-        <div class="card">
-          <div class="head">
-            <span class="prio" style="background:#b00020">P1</span>
-            <span class="dec" style="color:#b00020">ESCALATE</span>
-            <span class="score">score 86</span>
-            <span class="corr">C0009 &times;1</span>
-          </div>
-          <div class="desc">Port scan detected against host</div>
-          <div class="meta">DC01 &middot; rule 100160 (lvl 5)
-             &middot; src 203.0.113.66 &middot; user None
-             &middot; ATT&amp;CK T1046, Network Service Discovery</div>
-          <div class="enr">scope: external &nbsp;|&nbsp; geo: Singapore &nbsp;|&nbsp; org: Example cloud ISP &nbsp;|&nbsp; <b style='color:#b00020'>TI: scanning</b> &nbsp;|&nbsp; asset: critical</div>
-          <ul class="reasons"><li>Rule level 5 (+15)</li><li>Critical asset DC01 (+25)</li><li>Threat-intel hit (scanning) (+30)</li><li>External source IP (+10)</li><li>ATT&amp;CK tactic Discovery (+6)</li><li>Source on threat-intel list — escalate to Tier 2</li></ul>
+          <div class='brief'><b>Analyst brief</b> <span class='src'>(template)</span><p>Multiple failed RDP logons from external host on WS01, from 45.134.26.9 (external), involving user j.perera.</p><p>Failed RDP logons from outside the network usually mean internet-exposed RDP is being guessed. Matters because the source is on a threat-intel list (ssh-bruteforce), the source is outside the network.</p><div class='nx'>Next steps</div><ul><li>Confirm whether RDP is meant to be reachable from outside</li><li>Check for any successful logon from the same source</li><li>Block the source at the firewall</li><li>Move RDP behind a VPN</li></ul></div>
         </div>
         <div class="card">
           <div class="head">
             <span class="prio" style="background:#b00020">P1</span>
             <span class="dec" style="color:#b00020">ESCALATE</span>
             <span class="score">score 85</span>
+            
             <span class="corr">C0001 &times;4</span>
           </div>
           <div class="desc">Possible password spraying: single source failing many accounts</div>
@@ -142,12 +195,62 @@
              &middot; ATT&amp;CK T1110.003, Password Spraying</div>
           <div class="enr">scope: internal &nbsp;|&nbsp; geo: Internal (RFC1918) &nbsp;|&nbsp; asset: critical &nbsp;|&nbsp; account: high</div>
           <ul class="reasons"><li>Rule level 10 (+30)</li><li>Critical asset DC01 (+25)</li><li>High account svc_sql (+15)</li><li>ATT&amp;CK tactic Credential Access (+15)</li><li>P1 priority — escalate to Tier 2</li></ul>
+          <div class='brief'><b>Analyst brief</b> <span class='src'>(template)</span><p>Possible password spraying: single source failing many accounts on DC01, from 10.10.10.132 (internal), involving user svc_sql. Part of a burst of 4 related alerts.</p><p>Password spraying means one source is trying a few common passwords against many accounts. Matters because it touches a critical-criticality asset, the account is high-criticality.</p><div class='nx'>Next steps</div><ul><li>Identify the source host and who owns it</li><li>Check whether any attempt succeeded (event 4624) after the failures</li><li>Reset passwords for any account that was successfully accessed</li><li>Block or isolate the source if it is not authorised</li></ul></div>
+        </div>
+        <div class="card">
+          <div class="head">
+            <span class="prio" style="background:#b00020">P1</span>
+            <span class="dec" style="color:#b00020">ESCALATE</span>
+            <span class="score">score 83</span>
+            
+            <span class="corr">C0022 &times;1</span>
+          </div>
+          <div class="desc">Account lockout threshold reached</div>
+          <div class="meta">DC01 &middot; rule 100170 (lvl 6)
+             &middot; src 10.10.10.5 &middot; user administrator
+             &middot; ATT&amp;CK T1110, Brute Force</div>
+          <div class="enr">scope: internal &nbsp;|&nbsp; geo: Internal (RFC1918) &nbsp;|&nbsp; asset: critical &nbsp;|&nbsp; account: critical</div>
+          <ul class="reasons"><li>Rule level 6 (+18)</li><li>Critical asset DC01 (+25)</li><li>Critical account administrator (+25)</li><li>ATT&amp;CK tactic Credential Access (+15)</li><li>P1 priority — escalate to Tier 2</li></ul>
+          <div class='brief'><b>Analyst brief</b> <span class='src'>(template)</span><p>Account lockout threshold reached on DC01, from 10.10.10.5 (internal), involving user administrator.</p><p>An account lockout is usually a mistyped password but can follow a guessing attack. Matters because it touches a critical-criticality asset, the account is critical-criticality.</p><div class='nx'>Next steps</div><ul><li>Ask the user whether they triggered it</li><li>Check the source of the failed attempts</li><li>Look for a spread across other accounts from the same source</li></ul></div>
+        </div>
+        <div class="card">
+          <div class="head">
+            <span class="prio" style="background:#d9730d">P2</span>
+            <span class="dec" style="color:#d9730d">INVESTIGATE</span>
+            <span class="score">score 78</span>
+            
+            <span class="corr">C0027 &times;1</span>
+          </div>
+          <div class="desc">Encoded PowerShell command executed</div>
+          <div class="meta">FS01 &middot; rule 100120 (lvl 12)
+             &middot; src 10.10.10.40 &middot; user svc_backup
+             &middot; ATT&amp;CK T1059.001, T1027, PowerShell, Obfuscated Files or Information</div>
+          <div class="enr">scope: internal &nbsp;|&nbsp; geo: Internal (RFC1918) &nbsp;|&nbsp; asset: high &nbsp;|&nbsp; account: high</div>
+          <ul class="reasons"><li>Rule level 12 (+36)</li><li>High asset FS01 (+15)</li><li>High account svc_backup (+15)</li><li>ATT&amp;CK tactic Defense Evasion (+12)</li><li>P2 priority — assign for investigation</li></ul>
+          <div class='brief'><b>Analyst brief</b> <span class='src'>(template)</span><p>Encoded PowerShell command executed on FS01, from 10.10.10.40 (internal), involving user svc_backup.</p><p>Encoded PowerShell is a common way to hide malicious commands from casual review. Matters because it touches a high-criticality asset, the account is high-criticality.</p><div class='nx'>Next steps</div><ul><li>Decode the command and read what it does</li><li>Check the parent process and how it was launched</li><li>Look for outbound connections or new files after execution</li><li>Isolate the host if the decoded command is malicious</li></ul></div>
+        </div>
+        <div class="card">
+          <div class="head">
+            <span class="prio" style="background:#d9730d">P2</span>
+            <span class="dec" style="color:#d9730d">INVESTIGATE</span>
+            <span class="score">score 74</span>
+            
+            <span class="corr">C0032 &times;1</span>
+          </div>
+          <div class="desc">Multiple failed RDP logons from external host</div>
+          <div class="meta">FS01 &middot; rule 100150 (lvl 8)
+             &middot; src 203.0.113.66 &middot; user None
+             &middot; ATT&amp;CK T1110, Brute Force</div>
+          <div class="enr">scope: external &nbsp;|&nbsp; geo: Singapore &nbsp;|&nbsp; org: Example cloud ISP &nbsp;|&nbsp; <b style='color:#b00020'>TI: scanning</b> &nbsp;|&nbsp; asset: high</div>
+          <ul class="reasons"><li>Rule level 8 (+24)</li><li>High asset FS01 (+15)</li><li>Threat-intel hit (scanning) (+10)</li><li>External source IP (+10)</li><li>ATT&amp;CK tactic Credential Access (+15)</li><li>P2 priority — assign for investigation</li></ul>
+          <div class='brief'><b>Analyst brief</b> <span class='src'>(template)</span><p>Multiple failed RDP logons from external host on FS01, from 203.0.113.66 (external), involving an unknown user.</p><p>Failed RDP logons from outside the network usually mean internet-exposed RDP is being guessed. Matters because the source is on a threat-intel list (scanning), it touches a high-criticality asset, the source is outside the network.</p><div class='nx'>Next steps</div><ul><li>Confirm whether RDP is meant to be reachable from outside</li><li>Check for any successful logon from the same source</li><li>Block the source at the firewall</li><li>Move RDP behind a VPN</li></ul></div>
         </div>
         <div class="card">
           <div class="head">
             <span class="prio" style="background:#d9730d">P2</span>
             <span class="dec" style="color:#d9730d">INVESTIGATE</span>
             <span class="score">score 72</span>
+            
             <span class="corr">C0001 &times;4</span>
           </div>
           <div class="desc">Possible password spraying: single source failing many accounts</div>
@@ -156,12 +259,14 @@
              &middot; ATT&amp;CK T1110.003, Password Spraying</div>
           <div class="enr">scope: internal &nbsp;|&nbsp; geo: Internal (RFC1918) &nbsp;|&nbsp; asset: critical &nbsp;|&nbsp; account: low</div>
           <ul class="reasons"><li>Rule level 10 (+30)</li><li>Critical asset DC01 (+25)</li><li>Low account n.silva (+2)</li><li>ATT&amp;CK tactic Credential Access (+15)</li><li>P2 priority — assign for investigation</li></ul>
+          <div class='brief'><b>Analyst brief</b> <span class='src'>(template)</span><p>Possible password spraying: single source failing many accounts on DC01, from 10.10.10.132 (internal), involving user n.silva. Part of a burst of 4 related alerts.</p><p>Password spraying means one source is trying a few common passwords against many accounts. Matters because it touches a critical-criticality asset.</p><div class='nx'>Next steps</div><ul><li>Identify the source host and who owns it</li><li>Check whether any attempt succeeded (event 4624) after the failures</li><li>Reset passwords for any account that was successfully accessed</li><li>Block or isolate the source if it is not authorised</li></ul></div>
         </div>
         <div class="card">
           <div class="head">
             <span class="prio" style="background:#d9730d">P2</span>
             <span class="dec" style="color:#d9730d">INVESTIGATE</span>
             <span class="score">score 72</span>
+            
             <span class="corr">C0001 &times;4</span>
           </div>
           <div class="desc">Possible password spraying: single source failing many accounts</div>
@@ -170,13 +275,79 @@
              &middot; ATT&amp;CK T1110.003, Password Spraying</div>
           <div class="enr">scope: internal &nbsp;|&nbsp; geo: Internal (RFC1918) &nbsp;|&nbsp; asset: critical &nbsp;|&nbsp; account: low</div>
           <ul class="reasons"><li>Rule level 10 (+30)</li><li>Critical asset DC01 (+25)</li><li>Low account j.perera (+2)</li><li>ATT&amp;CK tactic Credential Access (+15)</li><li>P2 priority — assign for investigation</li></ul>
+          <div class='brief'><b>Analyst brief</b> <span class='src'>(template)</span><p>Possible password spraying: single source failing many accounts on DC01, from 10.10.10.132 (internal), involving user j.perera. Part of a burst of 4 related alerts.</p><p>Password spraying means one source is trying a few common passwords against many accounts. Matters because it touches a critical-criticality asset.</p><div class='nx'>Next steps</div><ul><li>Identify the source host and who owns it</li><li>Check whether any attempt succeeded (event 4624) after the failures</li><li>Reset passwords for any account that was successfully accessed</li><li>Block or isolate the source if it is not authorised</li></ul></div>
+        </div>
+        <div class="card">
+          <div class="head">
+            <span class="prio" style="background:#d9730d">P2</span>
+            <span class="dec" style="color:#d9730d">INVESTIGATE</span>
+            <span class="score">score 66</span>
+            
+            <span class="corr">C0010 &times;1</span>
+          </div>
+          <div class="desc">Port scan detected against host</div>
+          <div class="meta">DC01 &middot; rule 100160 (lvl 5)
+             &middot; src 203.0.113.66 &middot; user None
+             &middot; ATT&amp;CK T1046, Network Service Discovery</div>
+          <div class="enr">scope: external &nbsp;|&nbsp; geo: Singapore &nbsp;|&nbsp; org: Example cloud ISP &nbsp;|&nbsp; <b style='color:#b00020'>TI: scanning</b> &nbsp;|&nbsp; asset: critical</div>
+          <ul class="reasons"><li>Rule level 5 (+15)</li><li>Critical asset DC01 (+25)</li><li>Threat-intel hit (scanning) (+10)</li><li>External source IP (+10)</li><li>ATT&amp;CK tactic Discovery (+6)</li><li>P2 priority — assign for investigation</li></ul>
+          <div class='brief'><b>Analyst brief</b> <span class='src'>(template)</span><p>Port scan detected against host on DC01, from 203.0.113.66 (external), involving an unknown user.</p><p>A port scan is reconnaissance - someone is mapping what is exposed. Matters because the source is on a threat-intel list (scanning), it touches a critical-criticality asset, the source is outside the network.</p><div class='nx'>Next steps</div><ul><li>Identify whether the scanner is an approved vulnerability scanner</li><li>Check what the scanner found open</li><li>Look for follow-up connection attempts from the same source</li></ul></div>
+        </div>
+        <div class="card">
+          <div class="head">
+            <span class="prio" style="background:#d9730d">P2</span>
+            <span class="dec" style="color:#b00020">ESCALATE</span>
+            <span class="score">score 63</span>
+            
+            <span class="corr">C0029 &times;1</span>
+          </div>
+          <div class="desc">Failed VPN authentication from unrecognised host</div>
+          <div class="meta">VPN-GW &middot; rule 100180 (lvl 7)
+             &middot; src 45.134.26.9 &middot; user j.perera
+             &middot; ATT&amp;CK T1133, External Remote Services</div>
+          <div class="enr">scope: external &nbsp;|&nbsp; geo: Netherlands &nbsp;|&nbsp; org: LeaseWeb hosting &nbsp;|&nbsp; <b style='color:#b00020'>TI: ssh-bruteforce</b> &nbsp;|&nbsp; account: low</div>
+          <ul class="reasons"><li>Rule level 7 (+21)</li><li>Low account j.perera (+2)</li><li>Threat-intel hit (ssh-bruteforce) (+30)</li><li>External source IP (+10)</li><li>Source on threat-intel list — escalate to Tier 2</li></ul>
+          <div class='brief'><b>Analyst brief</b> <span class='src'>(template)</span><p>Failed VPN authentication from unrecognised host on VPN-GW, from 45.134.26.9 (external), involving user j.perera.</p><p>Failed VPN logons from an unfamiliar host can be credential guessing against remote access. Matters because the source is on a threat-intel list (ssh-bruteforce), the source is outside the network.</p><div class='nx'>Next steps</div><ul><li>Check the source IP reputation and country</li><li>Check for a later successful VPN logon</li><li>Confirm the user is travelling or working remotely</li></ul></div>
+        </div>
+        <div class="card">
+          <div class="head">
+            <span class="prio" style="background:#d9730d">P2</span>
+            <span class="dec" style="color:#d9730d">INVESTIGATE</span>
+            <span class="score">score 59</span>
+            
+            <span class="corr">C0019 &times;1</span>
+          </div>
+          <div class="desc">Successful interactive logon</div>
+          <div class="meta">DC01 &middot; rule 100001 (lvl 3)
+             &middot; src 10.10.10.5 &middot; user labadmin
+             &middot; ATT&amp;CK &mdash;</div>
+          <div class="enr">scope: internal &nbsp;|&nbsp; geo: Internal (RFC1918) &nbsp;|&nbsp; asset: critical &nbsp;|&nbsp; account: critical</div>
+          <ul class="reasons"><li>Rule level 3 (+9)</li><li>Critical asset DC01 (+25)</li><li>Critical account labadmin (+25)</li><li>P2 priority — assign for investigation</li></ul>
+          <div class='brief'><b>Analyst brief</b> <span class='src'>(template)</span><p>Successful interactive logon on DC01, from 10.10.10.5 (internal), involving user labadmin.</p><p>A routine successful logon with no risk indicators. Matters because it touches a critical-criticality asset, the account is critical-criticality.</p><div class='nx'>Next steps</div><ul><li>No action needed unless the account or time is unusual</li></ul></div>
+        </div>
+        <div class="card">
+          <div class="head">
+            <span class="prio" style="background:#d9730d">P2</span>
+            <span class="dec" style="color:#d9730d">INVESTIGATE</span>
+            <span class="score">score 58</span>
+            
+            <span class="corr">C0023 &times;1</span>
+          </div>
+          <div class="desc">Multiple failed RDP logons from external host</div>
+          <div class="meta">WS01 &middot; rule 100150 (lvl 8)
+             &middot; src 198.51.100.23 &middot; user j.perera
+             &middot; ATT&amp;CK T1110, Brute Force</div>
+          <div class="enr">scope: external &nbsp;|&nbsp; geo: United States &nbsp;|&nbsp; org: Example datacenter &nbsp;|&nbsp; asset: medium &nbsp;|&nbsp; account: low</div>
+          <ul class="reasons"><li>Rule level 8 (+24)</li><li>Medium asset WS01 (+7)</li><li>Low account j.perera (+2)</li><li>External source IP (+10)</li><li>ATT&amp;CK tactic Credential Access (+15)</li><li>P2 priority — assign for investigation</li></ul>
+          <div class='brief'><b>Analyst brief</b> <span class='src'>(template)</span><p>Multiple failed RDP logons from external host on WS01, from 198.51.100.23 (external), involving user j.perera.</p><p>Failed RDP logons from outside the network usually mean internet-exposed RDP is being guessed. Matters because the source is outside the network.</p><div class='nx'>Next steps</div><ul><li>Confirm whether RDP is meant to be reachable from outside</li><li>Check for any successful logon from the same source</li><li>Block the source at the firewall</li><li>Move RDP behind a VPN</li></ul></div>
         </div>
         <div class="card">
           <div class="head">
             <span class="prio" style="background:#d9730d">P2</span>
             <span class="dec" style="color:#d9730d">INVESTIGATE</span>
             <span class="score">score 57</span>
-            <span class="corr">C0006 &times;1</span>
+            
+            <span class="corr">C0007 &times;1</span>
           </div>
           <div class="desc">Encoded PowerShell command executed</div>
           <div class="meta">WS01 &middot; rule 100120 (lvl 12)
@@ -184,13 +355,63 @@
              &middot; ATT&amp;CK T1059.001, T1027, PowerShell, Obfuscated Files or Information</div>
           <div class="enr">asset: medium &nbsp;|&nbsp; account: low</div>
           <ul class="reasons"><li>Rule level 12 (+36)</li><li>Medium asset WS01 (+7)</li><li>Low account j.perera (+2)</li><li>ATT&amp;CK tactic Defense Evasion (+12)</li><li>P2 priority — assign for investigation</li></ul>
+          <div class='brief'><b>Analyst brief</b> <span class='src'>(template)</span><p>Encoded PowerShell command executed on WS01, with no source IP, involving user j.perera.</p><p>Encoded PowerShell is a common way to hide malicious commands from casual review. No high-risk context was found, so this looks routine.</p><div class='nx'>Next steps</div><ul><li>Decode the command and read what it does</li><li>Check the parent process and how it was launched</li><li>Look for outbound connections or new files after execution</li><li>Isolate the host if the decoded command is malicious</li></ul></div>
+        </div>
+        <div class="card">
+          <div class="head">
+            <span class="prio" style="background:#d9730d">P2</span>
+            <span class="dec" style="color:#d9730d">INVESTIGATE</span>
+            <span class="score">score 57</span>
+            
+            <span class="corr">C0028 &times;1</span>
+          </div>
+          <div class="desc">Scheduled task created for persistence</div>
+          <div class="meta">WS02 &middot; rule 100130 (lvl 10)
+             &middot; src 10.10.10.31 &middot; user n.silva
+             &middot; ATT&amp;CK T1053.005, Scheduled Task</div>
+          <div class="enr">scope: internal &nbsp;|&nbsp; geo: Internal (RFC1918) &nbsp;|&nbsp; asset: medium &nbsp;|&nbsp; account: low</div>
+          <ul class="reasons"><li>Rule level 10 (+30)</li><li>Medium asset WS02 (+7)</li><li>Low account n.silva (+2)</li><li>ATT&amp;CK tactic Persistence (+18)</li><li>P2 priority — assign for investigation</li></ul>
+          <div class='brief'><b>Analyst brief</b> <span class='src'>(template)</span><p>Scheduled task created for persistence on WS02, from 10.10.10.31 (internal), involving user n.silva.</p><p>A scheduled task can keep an attacker&#x27;s access after a reboot. No high-risk context was found, so this looks routine.</p><div class='nx'>Next steps</div><ul><li>Review the task action, trigger and who created it</li><li>Compare against approved change tickets</li><li>Check the file the task runs and hash it</li><li>Remove the task and investigate the host if unauthorised</li></ul></div>
+        </div>
+        <div class="card">
+          <div class="head">
+            <span class="prio" style="background:#b59a00">P3</span>
+            <span class="dec" style="color:#2f6fb0">MONITOR</span>
+            <span class="score">score 54</span>
+            
+            <span class="corr">C0030 &times;1</span>
+          </div>
+          <div class="desc">Brute-force: repeated failed logons against a single account</div>
+          <div class="meta">WS01 &middot; rule 100102 (lvl 10)
+             &middot; src 10.10.10.30 &middot; user n.silva
+             &middot; ATT&amp;CK T1110.001, Password Guessing</div>
+          <div class="enr">scope: internal &nbsp;|&nbsp; geo: Internal (RFC1918) &nbsp;|&nbsp; asset: medium &nbsp;|&nbsp; account: low</div>
+          <ul class="reasons"><li>Rule level 10 (+30)</li><li>Medium asset WS01 (+7)</li><li>Low account n.silva (+2)</li><li>ATT&amp;CK tactic Credential Access (+15)</li><li>P3 priority — monitor / correlate</li></ul>
+          <div class='brief'><b>Analyst brief</b> <span class='src'>(template)</span><p>Brute-force: repeated failed logons against a single account on WS01, from 10.10.10.30 (internal), involving user n.silva.</p><p>Repeated failures against one account suggest password guessing against that user. No high-risk context was found, so this looks routine.</p><div class='nx'>Next steps</div><ul><li>Check for a later successful logon for the same account</li><li>Confirm with the user or owner whether they were locked out</li><li>Review the source IP reputation and geolocation</li><li>Force a password reset if the account is privileged</li></ul></div>
+        </div>
+        <div class="card">
+          <div class="head">
+            <span class="prio" style="background:#b59a00">P3</span>
+            <span class="dec" style="color:#2f6fb0">MONITOR</span>
+            <span class="score">score 46</span>
+            
+            <span class="corr">C0024 &times;1</span>
+          </div>
+          <div class="desc">Port scan detected against host</div>
+          <div class="meta">DC01 &middot; rule 100160 (lvl 5)
+             &middot; src 10.10.10.77 &middot; user None
+             &middot; ATT&amp;CK T1046, Network Service Discovery</div>
+          <div class="enr">scope: internal &nbsp;|&nbsp; geo: Internal (RFC1918) &nbsp;|&nbsp; asset: critical</div>
+          <ul class="reasons"><li>Rule level 5 (+15)</li><li>Critical asset DC01 (+25)</li><li>ATT&amp;CK tactic Discovery (+6)</li><li>P3 priority — monitor / correlate</li></ul>
+          <div class='brief'><b>Analyst brief</b> <span class='src'>(template)</span><p>Port scan detected against host on DC01, from 10.10.10.77 (internal), involving an unknown user.</p><p>A port scan is reconnaissance - someone is mapping what is exposed. Matters because it touches a critical-criticality asset.</p><div class='nx'>Next steps</div><ul><li>Identify whether the scanner is an approved vulnerability scanner</li><li>Check what the scanner found open</li><li>Look for follow-up connection attempts from the same source</li></ul></div>
         </div>
         <div class="card">
           <div class="head">
             <span class="prio" style="background:#b59a00">P3</span>
             <span class="dec" style="color:#2f6fb0">MONITOR</span>
             <span class="score">score 42</span>
-            <span class="corr">C0011 &times;1</span>
+            
+            <span class="corr">C0014 &times;1</span>
           </div>
           <div class="desc">Account lockout threshold reached</div>
           <div class="meta">WS01 &middot; rule 100170 (lvl 6)
@@ -198,13 +419,63 @@
              &middot; ATT&amp;CK T1110, Brute Force</div>
           <div class="enr">scope: internal &nbsp;|&nbsp; geo: Internal (RFC1918) &nbsp;|&nbsp; asset: medium &nbsp;|&nbsp; account: low</div>
           <ul class="reasons"><li>Rule level 6 (+18)</li><li>Medium asset WS01 (+7)</li><li>Low account j.perera (+2)</li><li>ATT&amp;CK tactic Credential Access (+15)</li><li>P3 priority — monitor / correlate</li></ul>
+          <div class='brief'><b>Analyst brief</b> <span class='src'>(template)</span><p>Account lockout threshold reached on WS01, from 10.10.10.30 (internal), involving user j.perera.</p><p>An account lockout is usually a mistyped password but can follow a guessing attack. No high-risk context was found, so this looks routine.</p><div class='nx'>Next steps</div><ul><li>Ask the user whether they triggered it</li><li>Check the source of the failed attempts</li><li>Look for a spread across other accounts from the same source</li></ul></div>
+        </div>
+        <div class="card">
+          <div class="head">
+            <span class="prio" style="background:#b59a00">P3</span>
+            <span class="dec" style="color:#2f6fb0">MONITOR</span>
+            <span class="score">score 42</span>
+            
+            <span class="corr">C0020 &times;1</span>
+          </div>
+          <div class="desc">Account lockout threshold reached</div>
+          <div class="meta">WS02 &middot; rule 100170 (lvl 6)
+             &middot; src 10.10.10.31 &middot; user n.silva
+             &middot; ATT&amp;CK T1110, Brute Force</div>
+          <div class="enr">scope: internal &nbsp;|&nbsp; geo: Internal (RFC1918) &nbsp;|&nbsp; asset: medium &nbsp;|&nbsp; account: low</div>
+          <ul class="reasons"><li>Rule level 6 (+18)</li><li>Medium asset WS02 (+7)</li><li>Low account n.silva (+2)</li><li>ATT&amp;CK tactic Credential Access (+15)</li><li>P3 priority — monitor / correlate</li></ul>
+          <div class='brief'><b>Analyst brief</b> <span class='src'>(template)</span><p>Account lockout threshold reached on WS02, from 10.10.10.31 (internal), involving user n.silva.</p><p>An account lockout is usually a mistyped password but can follow a guessing attack. No high-risk context was found, so this looks routine.</p><div class='nx'>Next steps</div><ul><li>Ask the user whether they triggered it</li><li>Check the source of the failed attempts</li><li>Look for a spread across other accounts from the same source</li></ul></div>
+        </div>
+        <div class="card">
+          <div class="head">
+            <span class="prio" style="background:#b59a00">P3</span>
+            <span class="dec" style="color:#2f6fb0">MONITOR</span>
+            <span class="score">score 42</span>
+            
+            <span class="corr">C0021 &times;1</span>
+          </div>
+          <div class="desc">Account lockout threshold reached</div>
+          <div class="meta">WS02 &middot; rule 100170 (lvl 6)
+             &middot; src 10.10.10.31 &middot; user j.perera
+             &middot; ATT&amp;CK T1110, Brute Force</div>
+          <div class="enr">scope: internal &nbsp;|&nbsp; geo: Internal (RFC1918) &nbsp;|&nbsp; asset: medium &nbsp;|&nbsp; account: low</div>
+          <ul class="reasons"><li>Rule level 6 (+18)</li><li>Medium asset WS02 (+7)</li><li>Low account j.perera (+2)</li><li>ATT&amp;CK tactic Credential Access (+15)</li><li>P3 priority — monitor / correlate</li></ul>
+          <div class='brief'><b>Analyst brief</b> <span class='src'>(template)</span><p>Account lockout threshold reached on WS02, from 10.10.10.31 (internal), involving user j.perera.</p><p>An account lockout is usually a mistyped password but can follow a guessing attack. No high-risk context was found, so this looks routine.</p><div class='nx'>Next steps</div><ul><li>Ask the user whether they triggered it</li><li>Check the source of the failed attempts</li><li>Look for a spread across other accounts from the same source</li></ul></div>
+        </div>
+        <div class="card">
+          <div class="head">
+            <span class="prio" style="background:#b59a00">P3</span>
+            <span class="dec" style="color:#2f6fb0">MONITOR</span>
+            <span class="score">score 39</span>
+            
+            <span class="corr">C0026 &times;1</span>
+          </div>
+          <div class="desc">Successful interactive logon</div>
+          <div class="meta">FS01 &middot; rule 100001 (lvl 3)
+             &middot; src 10.10.10.40 &middot; user svc_backup
+             &middot; ATT&amp;CK &mdash;</div>
+          <div class="enr">scope: internal &nbsp;|&nbsp; geo: Internal (RFC1918) &nbsp;|&nbsp; asset: high &nbsp;|&nbsp; account: high</div>
+          <ul class="reasons"><li>Rule level 3 (+9)</li><li>High asset FS01 (+15)</li><li>High account svc_backup (+15)</li><li>P3 priority — monitor / correlate</li></ul>
+          <div class='brief'><b>Analyst brief</b> <span class='src'>(template)</span><p>Successful interactive logon on FS01, from 10.10.10.40 (internal), involving user svc_backup.</p><p>A routine successful logon with no risk indicators. Matters because it touches a high-criticality asset, the account is high-criticality.</p><div class='nx'>Next steps</div><ul><li>No action needed unless the account or time is unusual</li></ul></div>
         </div>
         <div class="card">
           <div class="head">
             <span class="prio" style="background:#b59a00">P3</span>
             <span class="dec" style="color:#2f6fb0">MONITOR</span>
             <span class="score">score 33</span>
-            <span class="corr">C0012 &times;1</span>
+            
+            <span class="corr">C0015 &times;1</span>
           </div>
           <div class="desc">Failed VPN authentication from unrecognised host</div>
           <div class="meta">VPN-GW &middot; rule 100180 (lvl 7)
@@ -212,13 +483,31 @@
              &middot; ATT&amp;CK T1133, External Remote Services</div>
           <div class="enr">scope: external &nbsp;|&nbsp; geo: United States &nbsp;|&nbsp; org: Example datacenter &nbsp;|&nbsp; account: low</div>
           <ul class="reasons"><li>Rule level 7 (+21)</li><li>Low account n.silva (+2)</li><li>External source IP (+10)</li><li>P3 priority — monitor / correlate</li></ul>
+          <div class='brief'><b>Analyst brief</b> <span class='src'>(template)</span><p>Failed VPN authentication from unrecognised host on VPN-GW, from 198.51.100.23 (external), involving user n.silva.</p><p>Failed VPN logons from an unfamiliar host can be credential guessing against remote access. Matters because the source is outside the network.</p><div class='nx'>Next steps</div><ul><li>Check the source IP reputation and country</li><li>Check for a later successful VPN logon</li><li>Confirm the user is travelling or working remotely</li></ul></div>
+        </div>
+        <div class="card">
+          <div class="head">
+            <span class="prio" style="background:#5f6b7a">P4</span>
+            <span class="dec" style="color:#3f8f3f">AUTO_CLOSE</span>
+            <span class="score">score 28</span>
+            <span class='status pend'>awaiting analyst approval to close</span>
+            <span class="corr">C0025 &times;1</span>
+          </div>
+          <div class="desc">Port scan detected against host</div>
+          <div class="meta">WS01 &middot; rule 100160 (lvl 5)
+             &middot; src 10.10.10.77 &middot; user None
+             &middot; ATT&amp;CK T1046, Network Service Discovery</div>
+          <div class="enr">scope: internal &nbsp;|&nbsp; geo: Internal (RFC1918) &nbsp;|&nbsp; asset: medium</div>
+          <ul class="reasons"><li>Rule level 5 (+15)</li><li>Medium asset WS01 (+7)</li><li>ATT&amp;CK tactic Discovery (+6)</li><li>Low-level internal noise — auto-closed with audit trail</li></ul>
+          <div class='brief'><b>Analyst brief</b> <span class='src'>(template)</span><p>Port scan detected against host on WS01, from 10.10.10.77 (internal), involving an unknown user.</p><p>A port scan is reconnaissance - someone is mapping what is exposed. No high-risk context was found, so this looks routine.</p><div class='nx'>Next steps</div><ul><li>Identify whether the scanner is an approved vulnerability scanner</li><li>Check what the scanner found open</li><li>Look for follow-up connection attempts from the same source</li></ul></div>
         </div>
         <div class="card">
           <div class="head">
             <span class="prio" style="background:#5f6b7a">P4</span>
             <span class="dec" style="color:#3f8f3f">AUTO_CLOSE</span>
             <span class="score">score 18</span>
-            <span class="corr">C0010 &times;1</span>
+            <span class='status pend'>awaiting analyst approval to close</span>
+            <span class="corr">C0012 &times;1</span>
           </div>
           <div class="desc">Successful interactive logon</div>
           <div class="meta">WS01 &middot; rule 100001 (lvl 3)
@@ -226,5 +515,86 @@
              &middot; ATT&amp;CK &mdash;</div>
           <div class="enr">scope: internal &nbsp;|&nbsp; geo: Internal (RFC1918) &nbsp;|&nbsp; asset: medium &nbsp;|&nbsp; account: low</div>
           <ul class="reasons"><li>Rule level 3 (+9)</li><li>Medium asset WS01 (+7)</li><li>Low account n.silva (+2)</li><li>Low-level internal noise — auto-closed with audit trail</li></ul>
+          <div class='brief'><b>Analyst brief</b> <span class='src'>(template)</span><p>Successful interactive logon on WS01, from 10.10.10.30 (internal), involving user n.silva.</p><p>A routine successful logon with no risk indicators. No high-risk context was found, so this looks routine.</p><div class='nx'>Next steps</div><ul><li>No action needed unless the account or time is unusual</li></ul></div>
+        </div>
+        <div class="card">
+          <div class="head">
+            <span class="prio" style="background:#5f6b7a">P4</span>
+            <span class="dec" style="color:#3f8f3f">AUTO_CLOSE</span>
+            <span class="score">score 18</span>
+            <span class='status pend'>awaiting analyst approval to close</span>
+            <span class="corr">C0016 &times;1</span>
+          </div>
+          <div class="desc">Successful interactive logon</div>
+          <div class="meta">WS02 &middot; rule 100001 (lvl 3)
+             &middot; src 10.10.10.31 &middot; user n.silva
+             &middot; ATT&amp;CK &mdash;</div>
+          <div class="enr">scope: internal &nbsp;|&nbsp; geo: Internal (RFC1918) &nbsp;|&nbsp; asset: medium &nbsp;|&nbsp; account: low</div>
+          <ul class="reasons"><li>Rule level 3 (+9)</li><li>Medium asset WS02 (+7)</li><li>Low account n.silva (+2)</li><li>Low-level internal noise — auto-closed with audit trail</li></ul>
+          <div class='brief'><b>Analyst brief</b> <span class='src'>(template)</span><p>Successful interactive logon on WS02, from 10.10.10.31 (internal), involving user n.silva.</p><p>A routine successful logon with no risk indicators. No high-risk context was found, so this looks routine.</p><div class='nx'>Next steps</div><ul><li>No action needed unless the account or time is unusual</li></ul></div>
+        </div>
+        <div class="card">
+          <div class="head">
+            <span class="prio" style="background:#5f6b7a">P4</span>
+            <span class="dec" style="color:#3f8f3f">AUTO_CLOSE</span>
+            <span class="score">score 18</span>
+            <span class='status pend'>awaiting analyst approval to close</span>
+            <span class="corr">C0011 &times;1</span>
+          </div>
+          <div class="desc">Successful interactive logon</div>
+          <div class="meta">WS01 &middot; rule 100001 (lvl 3)
+             &middot; src 10.10.10.30 &middot; user j.perera
+             &middot; ATT&amp;CK &mdash;</div>
+          <div class="enr">scope: internal &nbsp;|&nbsp; geo: Internal (RFC1918) &nbsp;|&nbsp; asset: medium &nbsp;|&nbsp; account: low</div>
+          <ul class="reasons"><li>Rule level 3 (+9)</li><li>Medium asset WS01 (+7)</li><li>Low account j.perera (+2)</li><li>Low-level internal noise — auto-closed with audit trail</li></ul>
+          <div class='brief'><b>Analyst brief</b> <span class='src'>(template)</span><p>Successful interactive logon on WS01, from 10.10.10.30 (internal), involving user j.perera.</p><p>A routine successful logon with no risk indicators. No high-risk context was found, so this looks routine.</p><div class='nx'>Next steps</div><ul><li>No action needed unless the account or time is unusual</li></ul></div>
+        </div>
+        <div class="card">
+          <div class="head">
+            <span class="prio" style="background:#5f6b7a">P4</span>
+            <span class="dec" style="color:#3f8f3f">AUTO_CLOSE</span>
+            <span class="score">score 18</span>
+            <span class='status pend'>awaiting analyst approval to close</span>
+            <span class="corr">C0017 &times;1</span>
+          </div>
+          <div class="desc">Successful interactive logon</div>
+          <div class="meta">WS02 &middot; rule 100001 (lvl 3)
+             &middot; src 10.10.10.31 &middot; user j.perera
+             &middot; ATT&amp;CK &mdash;</div>
+          <div class="enr">scope: internal &nbsp;|&nbsp; geo: Internal (RFC1918) &nbsp;|&nbsp; asset: medium &nbsp;|&nbsp; account: low</div>
+          <ul class="reasons"><li>Rule level 3 (+9)</li><li>Medium asset WS02 (+7)</li><li>Low account j.perera (+2)</li><li>Low-level internal noise — auto-closed with audit trail</li></ul>
+          <div class='brief'><b>Analyst brief</b> <span class='src'>(template)</span><p>Successful interactive logon on WS02, from 10.10.10.31 (internal), involving user j.perera.</p><p>A routine successful logon with no risk indicators. No high-risk context was found, so this looks routine.</p><div class='nx'>Next steps</div><ul><li>No action needed unless the account or time is unusual</li></ul></div>
+        </div>
+        <div class="card">
+          <div class="head">
+            <span class="prio" style="background:#5f6b7a">P4</span>
+            <span class="dec" style="color:#3f8f3f">AUTO_CLOSE</span>
+            <span class="score">score 18</span>
+            <span class='status pend'>awaiting analyst approval to close</span>
+            <span class="corr">C0013 &times;1</span>
+          </div>
+          <div class="desc">Successful interactive logon</div>
+          <div class="meta">WS01 &middot; rule 100001 (lvl 3)
+             &middot; src 10.10.10.30 &middot; user n.silva
+             &middot; ATT&amp;CK &mdash;</div>
+          <div class="enr">scope: internal &nbsp;|&nbsp; geo: Internal (RFC1918) &nbsp;|&nbsp; asset: medium &nbsp;|&nbsp; account: low</div>
+          <ul class="reasons"><li>Rule level 3 (+9)</li><li>Medium asset WS01 (+7)</li><li>Low account n.silva (+2)</li><li>Low-level internal noise — auto-closed with audit trail</li></ul>
+          <div class='brief'><b>Analyst brief</b> <span class='src'>(template)</span><p>Successful interactive logon on WS01, from 10.10.10.30 (internal), involving user n.silva.</p><p>A routine successful logon with no risk indicators. No high-risk context was found, so this looks routine.</p><div class='nx'>Next steps</div><ul><li>No action needed unless the account or time is unusual</li></ul></div>
+        </div>
+        <div class="card">
+          <div class="head">
+            <span class="prio" style="background:#5f6b7a">P4</span>
+            <span class="dec" style="color:#3f8f3f">AUTO_CLOSE</span>
+            <span class="score">score 18</span>
+            <span class='status pend'>awaiting analyst approval to close</span>
+            <span class="corr">C0018 &times;1</span>
+          </div>
+          <div class="desc">Successful interactive logon</div>
+          <div class="meta">WS02 &middot; rule 100001 (lvl 3)
+             &middot; src 10.10.10.31 &middot; user j.perera
+             &middot; ATT&amp;CK &mdash;</div>
+          <div class="enr">scope: internal &nbsp;|&nbsp; geo: Internal (RFC1918) &nbsp;|&nbsp; asset: medium &nbsp;|&nbsp; account: low</div>
+          <ul class="reasons"><li>Rule level 3 (+9)</li><li>Medium asset WS02 (+7)</li><li>Low account j.perera (+2)</li><li>Low-level internal noise — auto-closed with audit trail</li></ul>
+          <div class='brief'><b>Analyst brief</b> <span class='src'>(template)</span><p>Successful interactive logon on WS02, from 10.10.10.31 (internal), involving user j.perera.</p><p>A routine successful logon with no risk indicators. No high-risk context was found, so this looks routine.</p><div class='nx'>Next steps</div><ul><li>No action needed unless the account or time is unusual</li></ul></div>
         </div>
 </body></html>

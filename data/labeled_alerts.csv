@@ -1,0 +1,37 @@
+alert_id,expected_decision,rationale
+1670000001,ESCALATE,Internal host spraying the domain controller
+1670000002,ESCALATE,Same spray incident
+1670000003,ESCALATE,Spray reaching the built-in administrator
+1670000004,ESCALATE,Spray reaching a service account
+1670000005,ESCALATE,Brute force against the built-in administrator
+1670000006,ESCALATE,Kerberoasting against a service account
+1670000007,ESCALATE,New Domain Admin account
+1670000008,INVESTIGATE,Persistence task on the DC; may be an approved change
+1670000009,INVESTIGATE,Encoded PowerShell on a workstation
+1670000010,ESCALATE,Brute force from a Tor exit node on the DC
+1670000011,INVESTIGATE,"External RDP failures, known brute-force source"
+1670000012,MONITOR,"Internet-wide scanner, background noise"
+1670000013,AUTO_CLOSE,Routine logon
+1670000014,MONITOR,Standard user lockout
+1670000015,MONITOR,A single failed VPN logon
+1670000016,AUTO_CLOSE,Routine logon on a workstation
+1670000017,AUTO_CLOSE,Routine logon on a workstation
+1670000018,MONITOR,Privileged logon to the DC from the admin workstation; confirm it was expected
+1670000019,MONITOR,"Standard user lockout, most likely a mistyped password"
+1670000020,INVESTIGATE,Lockout of the built-in administrator account needs a human
+1670000021,INVESTIGATE,Failed RDP from the internet suggests RDP is exposed
+1670000022,INVESTIGATE,Unknown internal host scanning the domain controller
+1670000023,AUTO_CLOSE,Routine logon on a workstation
+1670000024,AUTO_CLOSE,Expected service logon on the file server
+1670000025,ESCALATE,A service account running encoded PowerShell is highly suspicious
+1670000026,INVESTIGATE,Scheduled task created by a standard user; check the action
+1670000027,INVESTIGATE,Failed VPN logon from a known brute-force source
+1670000028,MONITOR,"Repeated failures on a user's own workstation, low-value account"
+1670000029,ESCALATE,Kerberoasting against the SQL service account
+1670000030,AUTO_CLOSE,Routine logon on a workstation
+1670000031,AUTO_CLOSE,Routine logon on a workstation
+1670000032,MONITOR,Standard user lockout
+1670000033,MONITOR,Low-value internal scan against a workstation
+1670000034,INVESTIGATE,External RDP failures against a file server
+1670000035,MONITOR,Admin mistyping from the admin workstation
+1670000036,ESCALATE,A service account added to Domain Admins

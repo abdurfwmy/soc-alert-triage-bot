@@ -23,13 +23,19 @@ def main(argv=None) -> int:
                    help="Correlation window in seconds (default 300).")
     p.add_argument("--min-priority", choices=["P1", "P2", "P3", "P4"], default="P4",
                    help="Only report alerts at or above this priority.")
+    p.add_argument("--brief", choices=["off", "template", "llm"], default="template",
+                   help="Analyst brief per alert: offline template (default), llm (needs GEMINI_API_KEY), or off.")
+    p.add_argument("--approve", default="",
+                   help="Comma-separated alert IDs whose auto-close an analyst has approved.")
     args = p.parse_args(argv)
 
     if not os.path.exists(args.alerts):
         print(f"error: alerts file not found: {args.alerts}", file=sys.stderr)
         return 2
 
-    results = run(args.alerts, args.data_dir, window_seconds=args.window)
+    approved = {x.strip() for x in args.approve.split(",") if x.strip()}
+    results = run(args.alerts, args.data_dir, window_seconds=args.window,
+                  brief_mode=args.brief, approved_ids=approved)
 
     order = {"P1": 1, "P2": 2, "P3": 3, "P4": 4}
     cutoff = order[args.min_priority]

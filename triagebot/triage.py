@@ -9,13 +9,14 @@ Decisions mirror a real playbook:
 from __future__ import annotations
 
 from .models import Alert, Enrichment, Triage
+from .score import TI_NOISE_CATEGORIES
 
 
 def decide(alert: Alert, enr: Enrichment, triage: Triage) -> Triage:
     reasons = list(triage.reasons)
     decision = "MONITOR"
 
-    if enr.ti_match:
+    if enr.ti_match and (enr.ti_category or "").lower() not in TI_NOISE_CATEGORIES:
         decision = "ESCALATE"
         reasons.append("Source on threat-intel list — escalate to Tier 2")
     elif triage.priority == "P1":

@@ -12,7 +12,7 @@ def _by_id(results):
 
 def test_pipeline_runs_on_sample():
     results = run(ALERTS, DATA)
-    assert len(results) == 15
+    assert len(results) == 36
 
 
 def test_threat_intel_alert_escalates():

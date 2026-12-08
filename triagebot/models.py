@@ -45,6 +45,7 @@ class Triage:
     reasons: list = field(default_factory=list)
     correlation_id: Optional[str] = None
     correlated_count: int = 1
+    status: str = "OPEN"                  # OPEN | PENDING_APPROVAL | CLOSED_APPROVED
 
 
 @dataclass
@@ -53,10 +54,12 @@ class TriagedAlert:
     alert: Alert
     enrichment: Enrichment
     triage: Triage
+    brief: Optional[dict] = None          # analyst brief (explanation only, never a verdict)
 
     def to_dict(self) -> dict:
         return {
             "alert": asdict(self.alert),
             "enrichment": asdict(self.enrichment),
             "triage": asdict(self.triage),
+            "brief": self.brief,
         }

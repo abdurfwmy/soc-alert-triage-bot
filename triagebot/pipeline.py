@@ -7,9 +7,13 @@ from .score import score_alert
 from .correlate import correlate
 from .triage import decide
 from .models import TriagedAlert
+from .analyst import attach_briefs
+from .approval import apply_policy
 
 
-def run(alerts_path: str, data_dir: str, window_seconds: int = 300) -> list[TriagedAlert]:
+def run(alerts_path: str, data_dir: str, window_seconds: int = 300,
+        brief_mode: str = "off", approved_ids: set | None = None,
+        llm_transport=None) -> list[TriagedAlert]:
     alerts = load_alerts(alerts_path)
     enricher = Enricher(data_dir)
     corr = correlate(alerts, window_seconds=window_seconds)
@@ -24,4 +28,6 @@ def run(alerts_path: str, data_dir: str, window_seconds: int = 300) -> list[Tria
             triage.correlated_count = c["count"]
         triage = decide(alert, enr, triage)
         results.append(TriagedAlert(alert=alert, enrichment=enr, triage=triage))
+    apply_policy(results, approved_ids)            # closures need a human approval
+    attach_briefs(results, brief_mode, llm_transport)   # explanation only, never changes the verdict
     return results
