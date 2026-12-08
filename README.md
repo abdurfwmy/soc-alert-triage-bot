@@ -176,10 +176,6 @@ The suite covers scoring, enrichment, correlation, end-to-end decisions, the ana
 - Push escalations to a ticketing system (TheHive / Jira)
 - Replace the sample threat-intel list with a scheduled feed
 
-## How the code works
-
-A guided tour of every module, with exercises, is in [`docs/CODE_WALKTHROUGH.md`](docs/CODE_WALKTHROUGH.md).
-
 ## Author
 
 **Abdurrahman Fawmy** — BSc (Hons) Cyber Security & Digital Forensics
