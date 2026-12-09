@@ -162,7 +162,7 @@ docs/            sample report, screenshot, evaluation, code walkthrough
 
 ```bash
 pip install pytest
-pytest -q        # 29 passing
+pytest -q        # 33 passing
 ```
 
 The suite covers scoring, enrichment, correlation, end-to-end decisions, the analyst-brief guardrails (prompt-injection and bad-output cases), the approval gate, and the evaluation.
